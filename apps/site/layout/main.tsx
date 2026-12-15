@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import type { Locale } from "@/lib/content";
 import { homeCopy } from "@/lib/copy/pages";
 import "@/styles/globals.css";
@@ -125,6 +126,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: splash }} />
         {children}
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
