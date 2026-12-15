@@ -9,7 +9,8 @@ import {
   useState,
 } from "react";
 import { Send } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
+import { readConsent, trackEvent } from "@/lib/analytics";
+import { readContactAttribution } from "@/lib/contact-attribution";
 import { reportHttpError, reportSuccess } from "@/lib/toast";
 import { undecidedTopic } from "@/lib/validation";
 import type { content } from "@/lib/content";
@@ -100,12 +101,18 @@ export function ContactForm({
     sending.current = true;
     setState("sending");
 
+    const fields = Object.fromEntries(new FormData(form));
+    const campaign =
+      readConsent() === "granted"
+        ? readContactAttribution(new URLSearchParams(location.search))
+        : {};
+
     let response: Response;
     try {
       response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({ ...fields, campaign }),
       });
     } catch {
       sending.current = false;
@@ -124,7 +131,12 @@ export function ContactForm({
 
     setState("sent");
     reportSuccess(copy.sent);
-    trackEvent("contact_submit", { topic: topic.current?.value || "none" });
+    if (!fields.website && readConsent() === "granted") {
+      trackEvent("contact_submit", {
+        topic: topic.current?.value || "none",
+        ...campaign,
+      });
+    }
     form.reset();
   }
 

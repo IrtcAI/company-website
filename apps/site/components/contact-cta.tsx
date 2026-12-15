@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ContactLink } from "./contact-link";
 import { MessageCircle, Sparkles } from "lucide-react";
 import { content, Locale } from "@/lib/content";
 import { pagePath } from "@/lib/routes";
@@ -27,7 +27,7 @@ export function ContactCta({
         <p>{text ?? copy.solutions.cta.text}</p>
       </div>
       <div className="contact-cta-actions">
-        <Link
+        <ContactLink
           href={`${pagePath(locale, "contact")}${service ? `?servico=${service}` : ""}`}
           className="pill-link"
         >
@@ -35,7 +35,7 @@ export function ContactCta({
           <span>
             <MessageCircle aria-hidden="true" />
           </span>
-        </Link>
+        </ContactLink>
         <IrisButton className="iris-inline">
           <Sparkles aria-hidden="true" />
           {irisLabel ?? copy.contact.iris}

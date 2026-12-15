@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ContactLink } from "@/components/contact-link";
 import { notFound } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { ContactCta } from "@/components/contact-cta";
@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: Params) {
               </p>
               <h1>{copy.title}</h1>
               <p className="sp-intro">{copy.intro}</p>
-              <Link
+              <ContactLink
                 href={`${pagePath(locale, "contact")}?servico=${service.id}`}
                 className="pill-link"
               >
@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: Params) {
                 <span>
                   <MessageCircle aria-hidden="true" />
                 </span>
-              </Link>
+              </ContactLink>
             </div>
             <ServiceVisual id={service.id} accent={service.accent} />
           </div>
