@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { company as irtc } from "@/lib/company";
+import { readContactAttribution } from "@/lib/contact-attribution";
 import { exceedsLimit } from "@/lib/rate-limit";
 import { services } from "@/lib/services";
 import { clientAddress, email, text, undecidedTopic } from "@/lib/validation";
@@ -56,6 +57,9 @@ export async function POST(request: Request) {
       `Empresa: ${company || "não informada"}`,
       `Telefone: ${phone || "não informado"}`,
       `Assunto: ${topic}`,
+      ...Object.entries(readContactAttribution(body.campaign)).map(
+        ([key, value]) => `${key}: ${value}`,
+      ),
       "",
       "Contexto:",
       message,

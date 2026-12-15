@@ -188,6 +188,31 @@ describe("contact delivery", () => {
     expect(body.text).toContain("Tipo: contact");
     expect(body.text).not.toContain("spam@example.com");
   });
+  it("includes valid campaign labels but no arbitrary tracking fields", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test-only");
+    vi.stubEnv("CONTACT_FROM", "test@example.com");
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await contact(
+      request({
+        ...lead,
+        campaign: {
+          utm_source: "google",
+          utm_medium: "lead@example.com",
+          utm_campaign: "aws_para",
+          gclid: "not-for-email",
+        },
+      }),
+    );
+
+    const { text } = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(text).toContain("utm_source: google");
+    expect(text).toContain("utm_campaign: aws_para");
+    expect(text).not.toContain("lead@example.com");
+    expect(text).not.toContain("not-for-email");
+  });
+
   it("includes the phone and only a known service topic", async () => {
     vi.stubEnv("RESEND_API_KEY", "test-only");
     vi.stubEnv("CONTACT_FROM", "test@example.com");

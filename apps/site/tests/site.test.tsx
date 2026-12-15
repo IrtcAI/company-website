@@ -337,6 +337,53 @@ describe("institutional experience", () => {
     );
   });
 
+  it.each(["granted", "denied", null])(
+    "honors %s consent for contact attribution",
+    async (consent) => {
+      const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        delete window.dataLayer;
+        if (consent) localStorage.setItem("irtc-analytics-consent", consent);
+        window.history.replaceState(
+          null,
+          "",
+          "/contato?servico=integrations&utm_source=google&utm_medium=cpc&utm_campaign=aws_para&gclid=private",
+        );
+        renderContact();
+        fillContact();
+        submitContact();
+        await screen.findByText(/Mensagem enviada\./);
+        const { campaign, service } = JSON.parse(
+          fetchMock.mock.calls[0][1].body,
+        );
+        expect(service).toBe("integrations");
+        const expected = {
+          utm_source: "google",
+          utm_medium: "cpc",
+          utm_campaign: "aws_para",
+        };
+        if (consent === "granted") {
+          expect(campaign).toEqual(expected);
+          expect(window.dataLayer).toContainEqual({
+            event: "contact_submit",
+            topic: "integrations",
+            ...expected,
+          });
+        } else {
+          expect(campaign).toEqual({});
+          expect(window.dataLayer ?? []).not.toContainEqual(
+            expect.objectContaining({ event: "contact_submit" }),
+          );
+        }
+      } finally {
+        localStorage.removeItem("irtc-analytics-consent");
+        delete window.dataLayer;
+        window.history.replaceState(null, "", "/");
+      }
+    },
+  );
+
   it("preselects the topic requested by a service page", () => {
     window.history.replaceState(null, "", "/contato?servico=mobile-apps");
     renderContact();
