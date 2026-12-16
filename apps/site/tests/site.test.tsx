@@ -12,6 +12,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ContactSection } from "@/components/contact-section";
 import { SiteExperience } from "@/components/site-experience";
 import { SiteShell } from "@/components/site-shell";
+import { CONSENT_KEY } from "@/lib/analytics";
 import { content, type Locale } from "@/lib/content";
 import { services } from "@/lib/services";
 import ServicePage from "@/app/[locale]/services/[slug]/page";
@@ -344,7 +345,7 @@ describe("institutional experience", () => {
       vi.stubGlobal("fetch", fetchMock);
       try {
         delete window.dataLayer;
-        if (consent) localStorage.setItem("irtc-analytics-consent", consent);
+        if (consent) localStorage.setItem(CONSENT_KEY, consent);
         window.history.replaceState(
           null,
           "",
@@ -377,7 +378,7 @@ describe("institutional experience", () => {
           );
         }
       } finally {
-        localStorage.removeItem("irtc-analytics-consent");
+        localStorage.removeItem(CONSENT_KEY);
         delete window.dataLayer;
         window.history.replaceState(null, "", "/");
       }

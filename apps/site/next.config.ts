@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
       "'unsafe-inline'",
       ...devEval,
       google[0],
+      "https://tracker.metricool.com",
       ...devInsights,
     ].join(" ");
     const connectSrc = [

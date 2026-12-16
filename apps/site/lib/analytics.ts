@@ -2,7 +2,8 @@ type EventProps = Record<string, string | number | boolean>;
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
 
-export const CONSENT_KEY = "irtc-analytics-consent";
+const LEGACY_CONSENT_KEY = "irtc-analytics-consent";
+export const CONSENT_KEY = "irtc-analytics-consent-v2";
 
 export const CONSENT_EVENT = "irtc:consent";
 
@@ -11,7 +12,11 @@ export type Consent = "granted" | "denied";
 export function readConsent(): Consent | null {
   try {
     const value = localStorage.getItem(CONSENT_KEY);
-    return value === "granted" || value === "denied" ? value : null;
+    if (value === "granted" || value === "denied") return value;
+    // An earlier refusal still applies; an earlier consent covered Google only.
+    return localStorage.getItem(LEGACY_CONSENT_KEY) === "denied"
+      ? "denied"
+      : null;
   } catch {
     return null;
   }

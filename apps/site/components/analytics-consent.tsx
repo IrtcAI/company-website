@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { useReportWebVitals } from "next/web-vitals";
+import { MetricoolAnalytics, metricoolEnabled } from "./metricool-analytics";
 import {
   CONSENT_EVENT,
   GTM_ID,
@@ -18,8 +19,15 @@ export type ConsentLabels = {
   decline: string;
 };
 
+const subscribeToHostname = () => () => {};
+
 export function ConsentSettings({ children }: { children: string }) {
-  if (!GTM_ID) return null;
+  const isMetricoolSite = useSyncExternalStore(
+    subscribeToHostname,
+    metricoolEnabled,
+    () => false,
+  );
+  if (!GTM_ID && !isMetricoolSite) return null;
 
   return (
     <button
@@ -48,7 +56,7 @@ export function AnalyticsConsent({ labels }: { labels: ConsentLabels }) {
   );
 
   useEffect(() => {
-    if (!GTM_ID) return;
+    if (!GTM_ID && !metricoolEnabled()) return;
 
     const reopen = () => setOpen(true);
     window.addEventListener(CONSENT_EVENT, reopen);
@@ -72,13 +80,14 @@ export function AnalyticsConsent({ labels }: { labels: ConsentLabels }) {
     const consent = accepted ? "granted" : "denied";
     saveConsent(consent);
     updateConsent(consent);
-    if (accepted) setGranted(true);
+    setGranted(accepted);
     setOpen(false);
   }
 
   return (
     <>
-      {granted ? <GoogleTagManager gtmId={GTM_ID} /> : null}
+      {granted && GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
+      {granted && metricoolEnabled() ? <MetricoolAnalytics /> : null}
       {open ? (
         <div className="consent" role="region" aria-label={labels.text}>
           <p>{labels.text}</p>
