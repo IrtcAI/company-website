@@ -20,7 +20,7 @@ O `next.config.ts` lê o `.env` da raiz do monorepo. Variáveis definidas em `ap
 | `OPENAI_MODEL`                   | modelo usado pela Iris                                                    | usa `gpt-5-mini`                                     |
 | `RESEND_API_KEY`, `CONTACT_FROM` | envio do formulário de contato e dos rascunhos aprovados na Iris          | o formulário avisa que o envio não está configurado  |
 | `CONTACT_TO`                     | caixa que recebe os contatos                                              | `contato@irtc.com.br`                                |
-| `NEXT_PUBLIC_GTM_ID`             | Google Tag Manager, carregado só depois do aceite de cookies              | nenhum analytics e nenhum aviso de cookies           |
+| `NEXT_PUBLIC_GTM_ID`             | Google Tag Manager, carregado só depois do aceite de cookies              | Google Tag Manager desativado                        |
 
 Na hospedagem, cadastre as mesmas variáveis no painel do provedor. `NEXT_PUBLIC_GTM_ID` entra no bundle durante o build.
 
@@ -91,7 +91,7 @@ Toda cópia existe em pt-BR, en e es. Mantenha as três versões equivalentes.
 
 `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` e os dados estruturados (schema.org) são gerados a partir de `lib/routes.ts`, `lib/services.ts` e `lib/company.ts`. Uma página ou serviço novo aparece em todos eles sem edição extra.
 
-O analytics é o Google Tag Manager (`@next/third-parties`). Ele só carrega depois que o visitante aceita o aviso de cookies; a escolha fica salva no navegador e pode ser alterada pelo rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`. O restante (GA4, conversões) é configurado no painel do GTM. Scripts de outros domínios em tags de HTML personalizado precisam ser liberados na CSP, em `next.config.ts`.
+O Google Tag Manager (`@next/third-parties`) e o Metricool só carregam depois que o visitante aceita o aviso de analytics; a escolha fica salva no navegador e pode ser alterada pelo rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`. O restante (GA4, conversões) é configurado no painel do GTM. No domínio de produção, o Metricool mede visitas a páginas sem query ou fragmento e não recebe os eventos de formulário do GTM. Scripts de outros domínios precisam ser liberados na CSP em `next.config.ts`.
 
 O Vercel Speed Insights mede os Core Web Vitals de visitantes reais. Ele não conta visitas nem usa cookies, então não depende do aviso.
 

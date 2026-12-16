@@ -74,9 +74,10 @@ Analytics em JavaScript (GTM) não vê robôs de IA, porque eles não executam s
 
 ## Analytics e desempenho real
 
-- **Google Tag Manager** (`@next/third-parties`) é o único analytics. Ele só carrega depois que o visitante aceita o aviso de cookies (`components/analytics-consent.tsx`). A escolha fica no `localStorage`, é enviada como atualização do Consent Mode e pode ser mudada no rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`; o GA4 e as conversões são configurados no painel do GTM.
+- **Google Tag Manager** (`@next/third-parties`) carrega depois que o visitante aceita o aviso de analytics (`components/analytics-consent.tsx`). A escolha fica no `localStorage`, é enviada como atualização do Consent Mode e pode ser mudada no rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`; o GA4 e as conversões são configurados no painel do GTM.
 - **Vercel Speed Insights** coleta Core Web Vitals reais. Não conta visitas, não usa cookies e carrega do mesmo domínio em produção.
-- A CSP em `next.config.ts` libera `googletagmanager.com` e os domínios de coleta do Google Analytics. Qualquer tag de HTML personalizado no GTM que carregue script de outro domínio precisa ser adicionada ali. Só em desenvolvimento a CSP inclui `'unsafe-eval'`, que o React usa para montar as pilhas de erro do servidor.
+- **Metricool** mede visitas em `irtc.com.br` após o consentimento. Não envia a visita se a URL contiver parâmetros ou fragmento ou se o referrer contiver esses dados. O coletor usa uma imagem e não recebe eventos de conversão.
+- A CSP em `next.config.ts` libera `tracker.metricool.com` para scripts, `googletagmanager.com` e os domínios de coleta do Google Analytics. Qualquer tag de HTML personalizado no GTM que carregue script de outro domínio precisa ser adicionada ali. Só em desenvolvimento a CSP inclui `'unsafe-eval'`, que o React usa para montar as pilhas de erro do servidor.
 
 ## Iris
 

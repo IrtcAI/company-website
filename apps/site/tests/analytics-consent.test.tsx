@@ -47,7 +47,7 @@ describe("analytics consent", () => {
     vi.useRealTimers();
     await userEvent.click(screen.getByRole("button", { name: "Aceitar" }));
 
-    expect(localStorage.getItem("irtc-analytics-consent")).toBe("granted");
+    expect(localStorage.getItem("irtc-analytics-consent-v2")).toBe("granted");
     expect(screen.getByTestId("gtm")).toHaveTextContent("GTM-TEST123");
     expect(window.dataLayer).toContainEqual(
       expect.objectContaining({ 0: "consent", 1: "update" }),
@@ -56,7 +56,7 @@ describe("analytics consent", () => {
   });
 
   it("remembers a refusal and never loads the script", async () => {
-    localStorage.setItem("irtc-analytics-consent", "denied");
+    localStorage.setItem("irtc-analytics-consent-v2", "denied");
     vi.useFakeTimers();
     const { AnalyticsConsent } = await load("GTM-TEST123");
     render(<AnalyticsConsent labels={labels} />);
@@ -65,8 +65,16 @@ describe("analytics consent", () => {
     expect(screen.queryByTestId("gtm")).toBeNull();
   });
 
-  it("restores Tag Manager on later visits after consent", async () => {
+  it("honors a legacy refusal without accepting a legacy grant", async () => {
+    const { readConsent } = await import("@/lib/analytics");
     localStorage.setItem("irtc-analytics-consent", "granted");
+    expect(readConsent()).toBeNull();
+    localStorage.setItem("irtc-analytics-consent", "denied");
+    expect(readConsent()).toBe("denied");
+  });
+
+  it("restores Tag Manager on later visits after consent", async () => {
+    localStorage.setItem("irtc-analytics-consent-v2", "granted");
     vi.useFakeTimers();
     const { AnalyticsConsent } = await load("GTM-TEST123");
     render(<AnalyticsConsent labels={labels} />);

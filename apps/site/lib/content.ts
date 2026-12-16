@@ -230,7 +230,7 @@ export const content = {
       top: "Voltar ao início",
       cookies: "Preferências de cookies",
       consent: {
-        text: "Usamos o Google Analytics para entender como o site é usado. Só ativamos se você aceitar.",
+        text: "Usamos Google Analytics e Metricool para medir visitas e entender como o site é usado. Só ativamos se você aceitar.",
         accept: "Aceitar",
         decline: "Recusar",
       },
@@ -492,7 +492,7 @@ export const content = {
       top: "Back to top",
       cookies: "Cookie preferences",
       consent: {
-        text: "We use Google Analytics to understand how the site is used. It only runs if you accept.",
+        text: "We use Google Analytics and Metricool to measure visits and understand how the site is used. They only run if you accept.",
         accept: "Accept",
         decline: "Decline",
       },
@@ -755,7 +755,7 @@ export const content = {
       top: "Volver al inicio",
       cookies: "Preferencias de cookies",
       consent: {
-        text: "Usamos Google Analytics para entender cómo se usa el sitio. Solo se activa si aceptas.",
+        text: "Usamos Google Analytics y Metricool para medir las visitas y entender cómo se usa el sitio. Solo se activan si aceptas.",
         accept: "Aceptar",
         decline: "Rechazar",
       },
