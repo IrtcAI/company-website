@@ -24,9 +24,11 @@ const emailPattern =
 
 export function ContactForm({
   copy,
+  privacyHref,
   topicGroups,
 }: {
   copy: Copy;
+  privacyHref: string;
   topicGroups: { label: string; topics: { id: string; title: string }[] }[];
 }) {
   const ids = useId();
@@ -308,7 +310,13 @@ export function ContactForm({
         className={`form-status${state === "failed" ? " is-error" : ""}`}
         role={state === "failed" ? "alert" : "status"}
       >
-        {state === "failed" ? copy.error : copy.privacy}
+        {state === "failed" ? (
+          copy.error
+        ) : (
+          <>
+            {copy.privacy} <a href={privacyHref}>{copy.privacyLink}</a>
+          </>
+        )}
       </p>
     </form>
   );

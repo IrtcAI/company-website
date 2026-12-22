@@ -10,7 +10,7 @@ describe("Iris dialog", () => {
     render(
       <Iris
         onClose={onClose}
-        labels={content["pt-BR"].iris}
+        labels={{ ...content["pt-BR"].iris, privacyHref: "/privacidade" }}
         contactSending={content["pt-BR"].contact.sending}
       />,
     );
@@ -44,7 +44,7 @@ describe("Iris dialog", () => {
     render(
       <Iris
         onClose={onClose}
-        labels={content["pt-BR"].iris}
+        labels={{ ...content["pt-BR"].iris, privacyHref: "/privacidade" }}
         contactSending={content["pt-BR"].contact.sending}
       />,
     );
@@ -61,7 +61,7 @@ describe("Iris dialog", () => {
       <Iris
         onClose={vi.fn()}
         locale="en"
-        labels={content.en.iris}
+        labels={{ ...content.en.iris, privacyHref: "/en/privacy" }}
         contactSending={content.en.contact.sending}
       />,
     );
@@ -93,7 +93,7 @@ describe("Iris dialog", () => {
       <Iris
         onClose={vi.fn()}
         locale="es"
-        labels={content.es.iris}
+        labels={{ ...content.es.iris, privacyHref: "/es/privacidad" }}
         contactSending={content.es.contact.sending}
       />,
     );
@@ -130,7 +130,7 @@ describe("Iris dialog", () => {
       <Iris
         onClose={vi.fn()}
         locale="en"
-        labels={content.en.iris}
+        labels={{ ...content.en.iris, privacyHref: "/en/privacy" }}
         contactSending={content.en.contact.sending}
       />,
     );
@@ -171,7 +171,7 @@ describe("Iris dialog", () => {
     render(
       <Iris
         onClose={vi.fn()}
-        labels={content["pt-BR"].iris}
+        labels={{ ...content["pt-BR"].iris, privacyHref: "/privacidade" }}
         contactSending={content["pt-BR"].contact.sending}
       />,
     );
@@ -214,7 +214,7 @@ describe("Iris dialog", () => {
     render(
       <Iris
         onClose={vi.fn()}
-        labels={content["pt-BR"].iris}
+        labels={{ ...content["pt-BR"].iris, privacyHref: "/privacidade" }}
         contactSending={content["pt-BR"].contact.sending}
       />,
     );
@@ -245,7 +245,7 @@ describe("Iris dialog", () => {
     render(
       <Iris
         onClose={vi.fn()}
-        labels={content["pt-BR"].iris}
+        labels={{ ...content["pt-BR"].iris, privacyHref: "/privacidade" }}
         contactSending={content["pt-BR"].contact.sending}
       />,
     );

@@ -57,7 +57,7 @@ describe("page dates", () => {
 describe("markdown copies", () => {
   it("covers every page with a heading and no missing copy", () => {
     const pages = markdownPages();
-    expect(pages).toHaveLength(3 * (8 + services.length));
+    expect(pages).toHaveLength(3 * (10 + services.length));
     for (const page of pages) {
       expect(page.markdown).toMatch(/^# \S/);
       expect(page.markdown).not.toMatch(/undefined|\[object Object\]/);

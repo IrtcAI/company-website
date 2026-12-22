@@ -206,6 +206,7 @@ export const content = {
       error:
         "Não foi possível enviar. Tente novamente ou use o contato no rodapé.",
       privacy: "Usamos seus dados apenas para responder a este contato.",
+      privacyLink: "Como tratamos seus dados",
       phone: "Telefone ou WhatsApp",
       phoneHint: "Se preferir que a gente ligue",
       service: "Assunto",
@@ -229,10 +230,14 @@ export const content = {
       signature: "Da Amazônia para o seu próximo desafio.",
       top: "Voltar ao início",
       cookies: "Preferências de cookies",
+      privacy: "Privacidade",
+      terms: "Termos de uso",
+      legal: "Informações legais",
       consent: {
         text: "Usamos Google Analytics e Metricool para medir visitas e entender como o site é usado. Só ativamos se você aceitar.",
         accept: "Aceitar",
         decline: "Recusar",
+        policy: "Política de privacidade",
       },
       soon: "Em breve",
       socials: "Nossas redes",
@@ -277,6 +282,8 @@ export const content = {
         "Muitas mensagens em pouco tempo. Tente de novo em alguns minutos.",
       disclaimer:
         "A Iris usa IA e pode errar. Iago analisa o rascunho antes de qualquer proposta comercial.",
+      privacyNote: "Não escreva dados sensíveis.",
+      privacyLink: "Como tratamos seus dados",
       refusal:
         "Posso explicar os serviços da IRTC ou organizar seu desafio. O que precisa mudar?",
       fallback:
@@ -468,6 +475,7 @@ export const content = {
       error:
         "We couldn't send your message. Try again or use the contact in the footer.",
       privacy: "We only use your details to respond to this inquiry.",
+      privacyLink: "How we handle your data",
       phone: "Phone or WhatsApp",
       phoneHint: "If you'd rather we call",
       service: "Topic",
@@ -491,10 +499,14 @@ export const content = {
       signature: "From the Amazon to your next challenge.",
       top: "Back to top",
       cookies: "Cookie preferences",
+      privacy: "Privacy",
+      terms: "Terms of use",
+      legal: "Legal information",
       consent: {
         text: "We use Google Analytics and Metricool to measure visits and understand how the site is used. They only run if you accept.",
         accept: "Accept",
         decline: "Decline",
+        policy: "Privacy policy",
       },
       soon: "Coming soon",
       socials: "Find us online",
@@ -539,6 +551,8 @@ export const content = {
         "Too many messages in a short time. Please try again in a few minutes.",
       disclaimer:
         "Iris uses AI and can make mistakes. Iago reviews the draft before any commercial proposal.",
+      privacyNote: "Do not share sensitive data.",
+      privacyLink: "How we handle your data",
       refusal:
         "I can explain IRTC’s services or help outline your challenge. What needs to change?",
       fallback:
@@ -731,6 +745,7 @@ export const content = {
       error:
         "No pudimos enviarlo. Inténtalo de nuevo o usa el contacto del pie de página.",
       privacy: "Solo usamos tus datos para responder a esta consulta.",
+      privacyLink: "Cómo tratamos tus datos",
       phone: "Teléfono o WhatsApp",
       phoneHint: "Si prefieres que te llamemos",
       service: "Asunto",
@@ -754,10 +769,14 @@ export const content = {
       signature: "De la Amazonia a tu próximo desafío.",
       top: "Volver al inicio",
       cookies: "Preferencias de cookies",
+      privacy: "Privacidad",
+      terms: "Términos de uso",
+      legal: "Información legal",
       consent: {
         text: "Usamos Google Analytics y Metricool para medir las visitas y entender cómo se usa el sitio. Solo se activan si aceptas.",
         accept: "Aceptar",
         decline: "Rechazar",
+        policy: "Política de privacidad",
       },
       soon: "Próximamente",
       socials: "Nuestras redes",
@@ -802,6 +821,8 @@ export const content = {
         "Demasiados mensajes en poco tiempo. Inténtalo de nuevo en unos minutos.",
       disclaimer:
         "Iris usa IA y puede equivocarse. Iago revisa el borrador antes de cualquier propuesta comercial.",
+      privacyNote: "No compartas datos sensibles.",
+      privacyLink: "Cómo tratamos tus datos",
       refusal:
         "Puedo explicar los servicios de IRTC u organizar tu desafío. ¿Qué debe cambiar?",
       fallback:

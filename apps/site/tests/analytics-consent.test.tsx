@@ -13,6 +13,8 @@ const labels = {
   text: "Usamos o Google Analytics.",
   accept: "Aceitar",
   decline: "Recusar",
+  policy: "Política de privacidade",
+  policyHref: "/privacidade#cookies",
 };
 
 async function load(id: string) {
@@ -53,6 +55,17 @@ describe("analytics consent", () => {
       expect.objectContaining({ 0: "consent", 1: "update" }),
     );
     expect(screen.queryByText(labels.text)).toBeNull();
+  });
+
+  it("links the notice to the cookies section of the privacy policy", async () => {
+    vi.useFakeTimers();
+    const { AnalyticsConsent } = await load("GTM-TEST123");
+    render(<AnalyticsConsent labels={labels} />);
+    act(() => vi.advanceTimersByTime(2000));
+
+    expect(
+      screen.getByRole("link", { name: "Política de privacidade" }),
+    ).toHaveAttribute("href", "/privacidade#cookies");
   });
 
   it("remembers a refusal and never loads the script", async () => {

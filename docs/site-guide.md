@@ -12,6 +12,7 @@ Regras para textos, dados e imagens do site. Decisões técnicas ficam em `archi
 | Endereço, horário, e-mail e redes sociais                               | `apps/site/lib/company.ts`                                                      |
 | Números da faixa de estatísticas (vazia até haver evidência aprovada)   | `apps/site/lib/stats.ts`                                                        |
 | Fatos que a Iris pode usar                                              | `apps/site/lib/iris-policy.ts` (monta a partir de `company.ts` e `services.ts`) |
+| Política de privacidade e Termos de uso                                 | `apps/site/lib/copy/legal.ts` (razão social e CNPJ em `company.ts`)             |
 
 Sitemap, `llms.txt`, dados estruturados, as cópias em Markdown, os feeds e o conhecimento da Iris leem esses arquivos. Mudou um dado? Mude na fonte, e o resto acompanha.
 
@@ -34,6 +35,17 @@ Todo texto existe em pt-BR, en e es, com o mesmo sentido nas três versões. pt-
 - **Cultura, Missão e Visão.** As páginas usam as definições oficiais do Brand Book. Os textos explicam práticas, avaliação de resultado e direção de crescimento. Não usar cenas fictícias como evidência.
 - **Endereço.** O site mostra só Belém · PA · Brasil e "Atendimento remoto no Brasil e no exterior", que sustenta o `areaServed: "Worldwide"` do JSON-LD. Não publique rua nem o endereço fiscal.
 - **Iris.** Não promete preço, prazo, disponibilidade nem contrato. O rascunho que ela gera é ponto de partida, não proposta comercial.
+
+## Privacidade e termos
+
+`/privacidade` e `/termos` (e os equivalentes em en e es) descrevem o que o site coleta e para onde os dados vão. Revise `lib/copy/legal.ts` sempre que mudar um destes pontos, e atualize `legalUpdatedAt` no mesmo arquivo:
+
+- um campo novo no formulário de contato ou na Iris;
+- um fornecedor novo que recebe dados (hospedagem, e-mail, IA, analytics, uma tag nova no GTM);
+- um cookie ou item novo no armazenamento do navegador;
+- o prazo de guarda dos contatos ou o responsável pelos pedidos de privacidade.
+
+O site mostra razão social e CNPJ só nessas páginas. O endereço fiscal continua fora do site. O texto não substitui revisão jurídica.
 
 ## Conteúdo provisório
 

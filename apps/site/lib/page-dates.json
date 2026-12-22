@@ -190,5 +190,29 @@
   "/es/contacto": {
     "hash": "f36300eb3ab93652",
     "lastModified": "2026-11-27"
+  },
+  "/privacidade": {
+    "hash": "71d33f60ddad0632",
+    "lastModified": "2026-12-22"
+  },
+  "/en/privacy": {
+    "hash": "fa905ae454c9c2d7",
+    "lastModified": "2026-12-22"
+  },
+  "/es/privacidad": {
+    "hash": "9e5126e9049eb178",
+    "lastModified": "2026-12-22"
+  },
+  "/termos": {
+    "hash": "9cf637633e420823",
+    "lastModified": "2026-12-22"
+  },
+  "/en/terms": {
+    "hash": "5e739d226aa06e1a",
+    "lastModified": "2026-12-22"
+  },
+  "/es/terminos": {
+    "hash": "9ae3d72e04822f35",
+    "lastModified": "2026-12-22"
   }
 }
