@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { isTrackableSearch, isTrackableUrl } from "@/lib/tracking-url";
 
 const METRICOOL_HASH = "bc046c59624b77b93efeec6fe01eb4d8";
 
@@ -21,11 +22,12 @@ export function MetricoolAnalytics() {
     if (!ready || !pathname || lastPath.current === pathname) return;
     lastPath.current = pathname;
 
-    // Metricool reads the full URL and referrer itself; do not send query strings or fragments.
+    // Metricool reads the full URL and referrer itself: only campaign tags and
+    // click ids may go with a visit, never fragments or free-text parameters.
     if (
-      window.location.search ||
       window.location.hash ||
-      /[?#]/.test(document.referrer)
+      !isTrackableSearch(window.location.search) ||
+      !isTrackableUrl(document.referrer)
     ) {
       return;
     }
