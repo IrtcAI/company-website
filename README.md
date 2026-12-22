@@ -92,7 +92,7 @@ Toda cópia existe em pt-BR, en e es. Mantenha as três versões equivalentes.
 
 `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` e os dados estruturados (schema.org) são gerados a partir de `lib/routes.ts`, `lib/services.ts` e `lib/company.ts`. Uma página ou serviço novo aparece em todos eles sem edição extra.
 
-O Google Tag Manager (`@next/third-parties`) e o Metricool só carregam depois que o visitante aceita o aviso de analytics; a escolha fica salva no navegador e pode ser alterada pelo rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`. O restante (GA4, conversões) é configurado no painel do GTM. No domínio de produção, o Metricool mede visitas a páginas sem query ou fragmento e não recebe os eventos de formulário do GTM. Scripts de outros domínios precisam ser liberados na CSP em `next.config.ts`.
+O Google Tag Manager (`@next/third-parties`) e o Metricool só carregam depois que o visitante aceita o aviso de analytics; a escolha fica salva no navegador e pode ser alterada pelo rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`. O restante (GA4, conversões) é configurado no painel do GTM. No domínio de produção, o Metricool mede visitas a páginas sem fragmento e cuja query só tenha parâmetros de campanha (`utm_*` com valores simples) ou IDs de clique (`fbclid`, `gclid` e similares) e não recebe os eventos de formulário do GTM. Scripts de outros domínios precisam ser liberados na CSP em `next.config.ts`.
 
 O Vercel Speed Insights mede os Core Web Vitals de visitantes reais. Ele não conta visitas nem usa cookies, então não depende do aviso.
 

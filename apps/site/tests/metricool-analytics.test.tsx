@@ -77,7 +77,7 @@ describe("Metricool visit tracking", () => {
     expect(tracker.send).toHaveBeenCalledTimes(2);
   });
 
-  it("does not call the tracker on URLs with query strings", () => {
+  it("does not call the tracker on URLs with other query strings", () => {
     vi.stubGlobal("beTracker", { t: tracker.send });
     localStorage.setItem(CONSENT_KEY, "granted");
     history.replaceState(null, "", "/?test=value");
@@ -86,6 +86,36 @@ describe("Metricool visit tracking", () => {
     act(() => vi.advanceTimersByTime(10));
 
     expect(screen.getByTestId("metricool-script")).toBeInTheDocument();
+    expect(tracker.send).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    "/?utm_source=linkedin&utm_medium=social&utm_campaign=jan27",
+    "/?fbclid=IwAR0abc-DEF_123",
+    "/?utm_source=ig&igshid=MzRlODBiNWFlZA",
+  ])("counts visits arriving with campaign tags (%s)", (url) => {
+    vi.stubGlobal("beTracker", { t: tracker.send });
+    localStorage.setItem(CONSENT_KEY, "granted");
+    history.replaceState(null, "", url);
+    vi.useFakeTimers();
+    render(subject());
+    act(() => vi.advanceTimersByTime(10));
+
+    expect(tracker.send).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    "/?utm_medium=lead@example.com",
+    "/?utm_source=google&email=a",
+    "/#contato",
+  ])("still skips URLs that could carry personal data (%s)", (url) => {
+    vi.stubGlobal("beTracker", { t: tracker.send });
+    localStorage.setItem(CONSENT_KEY, "granted");
+    history.replaceState(null, "", url);
+    vi.useFakeTimers();
+    render(subject());
+    act(() => vi.advanceTimersByTime(10));
+
     expect(tracker.send).not.toHaveBeenCalled();
   });
 });

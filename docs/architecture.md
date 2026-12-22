@@ -76,7 +76,7 @@ Analytics em JavaScript (GTM) não vê robôs de IA, porque eles não executam s
 
 - **Google Tag Manager** (`@next/third-parties`) carrega depois que o visitante aceita o aviso de analytics (`components/analytics-consent.tsx`). A escolha fica no `localStorage`, é enviada como atualização do Consent Mode e pode ser mudada no rodapé. O código envia ao `dataLayer` os eventos `iris_open`, `contact_submit` e `web_vitals`; o GA4 e as conversões são configurados no painel do GTM.
 - **Vercel Speed Insights** coleta Core Web Vitals reais. Não conta visitas, não usa cookies e carrega do mesmo domínio em produção.
-- **Metricool** mede visitas em `irtc.com.br` após o consentimento. Não envia a visita se a URL contiver parâmetros ou fragmento ou se o referrer contiver esses dados. O coletor usa uma imagem e não recebe eventos de conversão.
+- **Metricool** mede visitas em `irtc.com.br` após o consentimento. Não envia a visita se a URL ou o referrer tiverem fragmento ou parâmetros fora da lista de campanha (`utm_*` com valores simples e IDs de clique como `fbclid` e `gclid`; regra em `lib/tracking-url.ts`). O coletor usa uma imagem e não recebe eventos de conversão.
 - A CSP em `next.config.ts` libera `tracker.metricool.com` para scripts, `googletagmanager.com` e os domínios de coleta do Google Analytics. Qualquer tag de HTML personalizado no GTM que carregue script de outro domínio precisa ser adicionada ali. Só em desenvolvimento a CSP inclui `'unsafe-eval'`, que o React usa para montar as pilhas de erro do servidor.
 
 ## Privacidade e LGPD
