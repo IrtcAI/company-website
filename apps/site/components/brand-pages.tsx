@@ -21,7 +21,7 @@ function staggerStyle(index: number): CSSProperties {
   return { "--i": index } as CSSProperties;
 }
 
-function Breadcrumb({
+export function Breadcrumb({
   locale,
   label,
   home,

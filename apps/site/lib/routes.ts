@@ -12,7 +12,9 @@ export type Page =
   | "culture"
   | "mission"
   | "vision"
-  | "contact";
+  | "contact"
+  | "privacy"
+  | "terms";
 
 const segments: Record<Locale, Record<Exclude<Page, "home">, string>> = {
   "pt-BR": {
@@ -23,6 +25,8 @@ const segments: Record<Locale, Record<Exclude<Page, "home">, string>> = {
     mission: "missao",
     vision: "visao",
     contact: "contato",
+    privacy: "privacidade",
+    terms: "termos",
   },
   en: {
     services: "services",
@@ -32,6 +36,8 @@ const segments: Record<Locale, Record<Exclude<Page, "home">, string>> = {
     mission: "mission",
     vision: "vision",
     contact: "contact",
+    privacy: "privacy",
+    terms: "terms",
   },
   es: {
     services: "servicios",
@@ -41,6 +47,8 @@ const segments: Record<Locale, Record<Exclude<Page, "home">, string>> = {
     mission: "mision",
     vision: "vision",
     contact: "contacto",
+    privacy: "privacidad",
+    terms: "terminos",
   },
 };
 

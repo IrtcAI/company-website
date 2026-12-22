@@ -84,6 +84,7 @@ A raiz `/` sempre abre em português. Os links de idioma no cabeçalho levam à 
 | Endereço, horário, e-mail e redes            | `lib/company.ts`                                          |
 | Números da seção de estatísticas             | `lib/stats.ts` (lista vazia até haver evidência aprovada) |
 | Conhecimento e regras da Iris                | `lib/iris-policy.ts`                                      |
+| Política de privacidade e Termos de uso      | `lib/copy/legal.ts`                                       |
 
 Toda cópia existe em pt-BR, en e es. Mantenha as três versões equivalentes.
 

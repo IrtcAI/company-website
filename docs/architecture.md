@@ -79,6 +79,12 @@ Analytics em JavaScript (GTM) não vê robôs de IA, porque eles não executam s
 - **Metricool** mede visitas em `irtc.com.br` após o consentimento. Não envia a visita se a URL contiver parâmetros ou fragmento ou se o referrer contiver esses dados. O coletor usa uma imagem e não recebe eventos de conversão.
 - A CSP em `next.config.ts` libera `tracker.metricool.com` para scripts, `googletagmanager.com` e os domínios de coleta do Google Analytics. Qualquer tag de HTML personalizado no GTM que carregue script de outro domínio precisa ser adicionada ali. Só em desenvolvimento a CSP inclui `'unsafe-eval'`, que o React usa para montar as pilhas de erro do servidor.
 
+## Privacidade e LGPD
+
+A Política de privacidade e os Termos de uso são páginas como as outras (`lib/routes.ts`, `lib/page-markdown.ts`), com o texto em `lib/copy/legal.ts`. Links no texto usam `[rótulo](alvo)`, em que o alvo é `privacy`, `terms` (com `#âncora` opcional), `mailto:` ou `https://`; `legalHref` resolve o caminho por idioma tanto no HTML quanto na cópia em Markdown.
+
+O rodapé tem links para as duas páginas e o botão de preferências de cookies. O aviso de consentimento leva a `#cookies` na política, e o formulário de contato e a Iris levam à política. O Vercel Web Analytics e o Speed Insights rodam sem consentimento, por legítimo interesse, porque não usam cookies nem identificam o visitante; GTM e Metricool continuam atrás do aviso. O formulário não tem caixa de consentimento: a base legal do contato é o procedimento preliminar a contrato, a pedido do visitante.
+
 ## Iris
 
 Iris é a assistente de IA da IRTC. Explica a empresa e os serviços e ajuda o visitante a organizar o contexto do problema (o que acontece, quem é afetado, o que precisa mudar) para a equipe analisar, em até três pontos e 250 caracteres. Não é uma assistente geral e não assume compromisso comercial.

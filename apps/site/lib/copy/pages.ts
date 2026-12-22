@@ -38,7 +38,9 @@ export const pageCopy: Record<
   | "culture"
   | "mission"
   | "vision"
-  | "contact",
+  | "contact"
+  | "privacy"
+  | "terms",
   Record<Locale, PageCopy>
 > = {
   services: {
@@ -161,6 +163,40 @@ export const pageCopy: Record<
       title: "Hablemos de tu desafío de negocio | IRTC",
       description:
         "Describe el problema, el impacto y la prioridad de tu operación. Iago Rodrigues analiza el contexto para definir el siguiente paso con IRTC.",
+    },
+  },
+  privacy: {
+    "pt-BR": {
+      title: "Política de privacidade | IRTC",
+      description:
+        "Quais dados pessoais o site da IRTC trata, para quê, com quem compartilha, por quanto tempo guarda e como exercer seus direitos pela LGPD.",
+    },
+    en: {
+      title: "Privacy policy | IRTC",
+      description:
+        "What personal data the IRTC website handles, why, who it is shared with, how long it is kept and how to exercise your rights under Brazil’s LGPD.",
+    },
+    es: {
+      title: "Política de privacidad | IRTC",
+      description:
+        "Qué datos personales trata el sitio de IRTC, para qué, con quién los comparte, cuánto tiempo los guarda y cómo ejercer tus derechos según la LGPD.",
+    },
+  },
+  terms: {
+    "pt-BR": {
+      title: "Termos de uso | IRTC",
+      description:
+        "Regras para usar o site da IRTC, a assistente Iris e o formulário de contato: conteúdo informativo, uso permitido, propriedade intelectual e lei aplicável.",
+    },
+    en: {
+      title: "Terms of use | IRTC",
+      description:
+        "Rules for using the IRTC website, the Iris assistant and the contact form: informational content, acceptable use, intellectual property and governing law.",
+    },
+    es: {
+      title: "Términos de uso | IRTC",
+      description:
+        "Reglas para usar el sitio de IRTC, la asistente Iris y el formulario de contacto: contenido informativo, uso permitido, propiedad intelectual y ley aplicable.",
     },
   },
 };

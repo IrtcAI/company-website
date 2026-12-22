@@ -48,10 +48,13 @@ export function SiteShell({
     <ShellProvider
       locale={locale}
       launcherLabel={copy.iris.launcher}
-      consent={copy.footer.consent}
+      consent={{
+        ...copy.footer.consent,
+        policyHref: `${pagePath(locale, "privacy")}#cookies`,
+      }}
       toastLabels={copy.toast}
       accessibilityLabels={copy.accessibility}
-      irisLabels={copy.iris}
+      irisLabels={{ ...copy.iris, privacyHref: pagePath(locale, "privacy") }}
       contactSending={copy.contact.sending}
     >
       <a href="#conteudo" className="skip-link">
@@ -200,7 +203,15 @@ export function SiteShell({
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} IRTC</span>
           <span>{copy.footer.signature}</span>
-          <ConsentSettings>{copy.footer.cookies}</ConsentSettings>
+          <nav className="footer-legal" aria-label={copy.footer.legal}>
+            <Link href={pagePath(locale, "privacy")} prefetch={false}>
+              {copy.footer.privacy}
+            </Link>
+            <Link href={pagePath(locale, "terms")} prefetch={false}>
+              {copy.footer.terms}
+            </Link>
+            <ConsentSettings>{copy.footer.cookies}</ConsentSettings>
+          </nav>
           <BackToTop>
             {copy.footer.top}
             <ArrowUp aria-hidden="true" />

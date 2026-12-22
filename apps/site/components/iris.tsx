@@ -20,7 +20,9 @@ type Message = {
   notice?: boolean;
 };
 
-export type IrisLabels = (typeof content)["pt-BR"]["iris"];
+export type IrisLabels = (typeof content)["pt-BR"]["iris"] & {
+  privacyHref: string;
+};
 
 export default function Iris({
   onClose,
@@ -329,7 +331,10 @@ export default function Iris({
               <Send aria-hidden="true" />
             </button>
           </form>
-          <p className="iris-limit">{labels.disclaimer}</p>
+          <p className="iris-limit">
+            {labels.disclaimer} {labels.privacyNote}{" "}
+            <a href={labels.privacyHref}>{labels.privacyLink}</a>
+          </p>
         </>
       )}
     </dialog>

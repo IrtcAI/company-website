@@ -28,6 +28,8 @@ const labels = {
   text: "Medição de visitas",
   accept: "Aceitar",
   decline: "Recusar",
+  policy: "Política de privacidade",
+  policyHref: "/privacidade#cookies",
 };
 
 function subject() {

@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { addressLines, company, openingHours } from "@/lib/company";
 import { content, Locale } from "@/lib/content";
+import { pagePath } from "@/lib/routes";
 import { pillarNames, pillars, services } from "@/lib/services";
 import { ContactForm } from "./contact-form";
 import { IrisButton } from "./shell-provider";
@@ -80,6 +81,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
       </div>
       <ContactForm
         copy={copy}
+        privacyHref={pagePath(locale, "privacy")}
         topicGroups={pillars.map((pillar) => ({
           label: pillarNames[pillar],
           topics: services

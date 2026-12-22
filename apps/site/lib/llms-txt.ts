@@ -139,6 +139,16 @@ function pagesSection(): string {
       page: "contact",
       summary: (l) => pageCopy.contact[l].description,
     },
+    {
+      label: "Privacy policy",
+      page: "privacy",
+      summary: (l) => pageCopy.privacy[l].description,
+    },
+    {
+      label: "Terms of use",
+      page: "terms",
+      summary: (l) => pageCopy.terms[l].description,
+    },
   ];
 
   const lines = pages.flatMap(({ label, page, summary }) =>

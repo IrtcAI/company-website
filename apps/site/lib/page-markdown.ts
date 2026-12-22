@@ -3,6 +3,13 @@ import { content, type Locale } from "./content";
 import { aboutCopy } from "./copy/about";
 import { cultureCopy, missionCopy, visionCopy } from "./copy/culture";
 import { founderCopy, founderSectionCopy } from "./copy/founder";
+import {
+  formatLegalDate,
+  legalCopy,
+  legalHref,
+  richParts,
+  type LegalPage,
+} from "./copy/legal";
 import { homeCopy, pageCopy } from "./copy/pages";
 import { engagementCopy } from "./copy/engagement";
 import { serviceDecisionCopy } from "./copy/service-decisions";
@@ -49,6 +56,8 @@ const pageOrder: Page[] = [
   "mission",
   "vision",
   "contact",
+  "privacy",
+  "terms",
 ];
 
 export function sitePages(): SitePage[] {
@@ -461,6 +470,35 @@ function contact(locale: Locale) {
   );
 }
 
+function legalText(text: string, locale: Locale) {
+  return richParts(text)
+    .map((part) =>
+      part.type === "text"
+        ? part.text
+        : link(part.label, legalHref(part.target, locale)),
+    )
+    .join("");
+}
+
+function legal(page: LegalPage) {
+  return (locale: Locale) => {
+    const copy = legalCopy[page][locale];
+    const rich = (text: string) => legalText(text, locale);
+
+    return document(
+      heading(1, copy.title),
+      copy.intro,
+      `${copy.updatedLabel} ${formatLegalDate(locale)}.`,
+      ...copy.sections.flatMap((section) => [
+        heading(2, section.title),
+        ...(section.paragraphs ?? []).map(rich),
+        section.items && bullets(section.items.map(rich)),
+        ...(section.closing ?? []).map(rich),
+      ]),
+    );
+  };
+}
+
 function metadata(site: SitePage): Pick<MarkdownPage, "title" | "description"> {
   const { locale, page, service } = site;
   if (service)
@@ -485,6 +523,8 @@ function body(site: SitePage) {
     mission,
     vision,
     contact,
+    privacy: legal("privacy"),
+    terms: legal("terms"),
   };
   return builders[page](locale);
 }

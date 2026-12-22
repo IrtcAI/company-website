@@ -8,7 +8,13 @@ import { reportHttpError, reportSuccess } from "@/lib/toast";
 
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
 
-const consent = { text: "", accept: "", decline: "" };
+const consent = {
+  text: "",
+  accept: "",
+  decline: "",
+  policy: "",
+  policyHref: "",
+};
 const toastLabels = {
   network: "",
   rateLimit: "",
@@ -26,7 +32,7 @@ describe("Iris launcher", () => {
         consent={consent}
         toastLabels={toastLabels}
         accessibilityLabels={content.en.accessibility}
-        irisLabels={content["pt-BR"].iris}
+        irisLabels={{ ...content["pt-BR"].iris, privacyHref: "/privacidade" }}
         contactSending={content["pt-BR"].contact.sending}
       >
         <div />
@@ -49,7 +55,7 @@ describe("Iris launcher", () => {
         consent={consent}
         toastLabels={toastLabels}
         accessibilityLabels={content.en.accessibility}
-        irisLabels={content.en.iris}
+        irisLabels={{ ...content.en.iris, privacyHref: "/en/privacy" }}
         contactSending={content.en.contact.sending}
       >
         <div />

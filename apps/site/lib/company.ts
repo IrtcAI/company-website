@@ -2,6 +2,8 @@ import type { Locale } from "./content";
 
 export const company = {
   name: "IRTC",
+  legalName: "Iago Rodrigues Tecnologia e Consultoria Ltda.",
+  cnpj: "43.378.917/0001-37",
   email: "contato@irtc.com.br",
   founder: {
     name: "Iago Rodrigues",

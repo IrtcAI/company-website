@@ -24,6 +24,11 @@
   margin: 0;
 }
 
+.consent p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .consent div {
   display: flex;
   gap: 8px;

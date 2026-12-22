@@ -17,6 +17,8 @@ export type ConsentLabels = {
   text: string;
   accept: string;
   decline: string;
+  policy: string;
+  policyHref: string;
 };
 
 const subscribeToHostname = () => () => {};
@@ -90,7 +92,9 @@ export function AnalyticsConsent({ labels }: { labels: ConsentLabels }) {
       {granted && metricoolEnabled() ? <MetricoolAnalytics /> : null}
       {open ? (
         <div className="consent" role="region" aria-label={labels.text}>
-          <p>{labels.text}</p>
+          <p>
+            {labels.text} <a href={labels.policyHref}>{labels.policy}</a>
+          </p>
           <div>
             <button type="button" onClick={() => choose(false)}>
               {labels.decline}
