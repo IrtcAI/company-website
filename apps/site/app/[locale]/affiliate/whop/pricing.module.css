@@ -130,12 +130,11 @@
   .index a:is(:hover, :focus-visible) {
     transform: translateY(-4px);
   }
-  .action span {
-    display: inline-block;
-    transition: transform var(--irtc-motion-standard) var(--irtc-ease);
+  .action {
+    transition: text-underline-offset var(--irtc-motion-standard) var(--irtc-ease);
   }
-  .action:is(:hover, :focus-visible) span {
-    transform: translateY(-3px);
+  .action:is(:hover, :focus-visible) {
+    text-underline-offset: 0.4em;
   }
   .offer details[open] p {
     animation: answer var(--irtc-motion-slow) var(--irtc-ease);

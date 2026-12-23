@@ -99,9 +99,7 @@ export default async function WhopPage({
           {packages.map((item) => (
             <a key={item.id} href={"#" + item.id}>
               <span>{item.title}</span>
-              <strong>
-                From {item.plans[0].price} <span aria-hidden="true">↓</span>
-              </strong>
+              <strong>From {item.plans[0].price}</strong>
             </a>
           ))}
         </nav>
@@ -160,7 +158,7 @@ export default async function WhopPage({
                 <h2>{item.title}</h2>
                 <p>{item.intro}</p>
                 <a href="#affiliate" className={styles.action}>
-                  How to refer a team <span aria-hidden="true">↑</span>
+                  How to refer a team
                 </a>
               </div>
               <div>
