@@ -1,0 +1,197 @@
+[
+  {
+    "id": "ai-workflow-assessment",
+    "title": "AI Workflow Assessment",
+    "intro": "Your team has five ideas for AI and budget for one. Bring a recent example of the work. We’ll map the manual steps, estimate the cost of doing them today and identify the smallest change worth testing.",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "$249",
+        "scope": "One process, a 45-minute session, an ROI estimate and a short roadmap."
+      },
+      {
+        "name": "Professional",
+        "price": "$479",
+        "scope": "Up to five processes, a 90-minute session, ROI estimates, a detailed roadmap and a proposed architecture."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What should I bring?",
+        "answer": "A redacted example, the tools involved, monthly volume and a rough estimate of time per case."
+      },
+      {
+        "question": "Will you build the workflow?",
+        "answer": "This is a decision session. You can use the roadmap with your own team or book implementation separately."
+      },
+      {
+        "question": "How reliable is the ROI estimate?",
+        "answer": "We show our assumptions about volume, time and cost so you can adjust them before investing."
+      },
+      {
+        "question": "What if AI is unnecessary?",
+        "answer": "We’ll recommend a simpler rule, a process change or keeping the current approach if it makes more sense."
+      }
+    ]
+  },
+  {
+    "id": "ai-workflow-automation",
+    "title": "AI Workflow Automation",
+    "intro": "A signed order reaches sales. Someone still has to enter it in billing. We connect the two systems, check for missing details and route exceptions to a person. Your team gets a tested workflow and instructions for running it.",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "$799",
+        "scope": "One automation, up to two integrations, basic human review and 7 days of support."
+      },
+      {
+        "name": "Professional",
+        "price": "$1,799",
+        "scope": "Up to three automations, four integrations, human review, basic monitoring and 14 days of support."
+      },
+      {
+        "name": "Advanced",
+        "price": "$3,499",
+        "scope": "Up to five automations, six integrations, human review, advanced monitoring and 30 days of support."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Will my tools work together?",
+        "answer": "Send the app names and the action you need. We check available integrations and access requirements before confirming scope."
+      },
+      {
+        "question": "What happens when a step fails?",
+        "answer": "We test agreed failure cases and document how your team can review and recover them."
+      },
+      {
+        "question": "What counts as a workflow?",
+        "answer": "A defined trigger, a set of actions and an agreed outcome. We confirm the boundaries and integrations with you before work starts."
+      },
+      {
+        "question": "How long is support included?",
+        "answer": "Starter includes 7 days, Professional 14 and Advanced 30. We scope ongoing monitoring separately."
+      }
+    ]
+  },
+  {
+    "id": "custom-ai-agent",
+    "title": "Custom AI Agent",
+    "intro": "A support rep needs the right policy before replying. We build an agent that can look up approved material, draft an answer and flag uncertainty for review. We test it against examples your team recognizes.",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "$1,499",
+        "scope": "One agent, a basic knowledge base, one tool, basic evaluation and human approval."
+      },
+      {
+        "name": "Professional",
+        "price": "$2,499",
+        "scope": "One agent, document retrieval (RAG), up to three tools, persistent memory, human approval and full evaluation."
+      },
+      {
+        "name": "Advanced",
+        "price": "$4,999",
+        "scope": "Up to three connected agents, advanced retrieval, up to five tools, persistent memory, human approval and full evaluation."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What can the agent access?",
+        "answer": "We agree on approved sources, tool permissions and actions that need a person’s approval before connecting anything."
+      },
+      {
+        "question": "How do you test the answers?",
+        "answer": "We compare responses with examples you provide, including ambiguous questions and cases that should go to a reviewer."
+      },
+      {
+        "question": "Do we need a knowledge base?",
+        "answer": "Bring the material your team trusts today. We check its coverage and flag gaps before choosing an approach."
+      },
+      {
+        "question": "When should I choose Professional?",
+        "answer": "Choose it when one agent needs document retrieval, persistent memory or up to three tools."
+      }
+    ]
+  },
+  {
+    "id": "multi-agent-systems",
+    "title": "Multi-Agent Systems",
+    "intro": "One agent checks an order. Another compares it with billing records. A coordinator sends discrepancies to the right reviewer. We design those handoffs, define permissions and document how your team can trace each decision.",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "$4,990",
+        "scope": "One department, up to three agents, three integrations, basic access controls and monitoring."
+      },
+      {
+        "name": "Professional",
+        "price": "$8,990",
+        "scope": "Up to two departments, five agents and five integrations, role-based access and advanced monitoring."
+      },
+      {
+        "name": "Enterprise",
+        "price": "Custom quote",
+        "scope": "Custom scope and quote for departments, agents, integrations and permissions. Includes advanced monitoring."
+      }
+    ],
+    "faq": [
+      {
+        "question": "When do I need more than one agent?",
+        "answer": "Separate agents help when tasks have different owners, data access or review rules. For a single task, start with Custom AI Agent."
+      },
+      {
+        "question": "Who controls sensitive decisions?",
+        "answer": "Your team defines approval points and who can resolve exceptions. We document the process and configure access to match the agreed scope."
+      },
+      {
+        "question": "How do we start?",
+        "answer": "Choose one process with distinct responsibilities. Bring an example of a normal case and one that needs escalation."
+      },
+      {
+        "question": "How is Enterprise priced?",
+        "answer": "We scope departments, systems, permissions and monitoring with you before preparing a quote."
+      }
+    ]
+  },
+  {
+    "id": "managed-ai-operations",
+    "title": "Managed AI Operations",
+    "intro": "Your agent is live. Which answers need correction, and what does each run cost? We review outputs and exceptions, track spend and agree on improvements. Each month you get a report your team can use to set priorities.",
+    "plans": [
+      {
+        "name": "Essential",
+        "price": "$299 every 30 days",
+        "scope": "One agent or workflow, monthly output review, cost monitoring, monthly report and one improvement hour per month."
+      },
+      {
+        "name": "Professional",
+        "price": "$599 every 30 days",
+        "scope": "Up to three agents or workflows, output reviews every two weeks, cost monitoring, monthly report and three improvement hours per month."
+      },
+      {
+        "name": "Business",
+        "price": "$1,199 every 30 days",
+        "scope": "Up to six agents or workflows, weekly output reviews, cost monitoring, monthly report and six improvement hours per month."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What do improvement hours cover?",
+        "answer": "We use them for agreed changes to existing workflows, such as adjusting prompts or exception rules. New builds are quoted separately."
+      },
+      {
+        "question": "Is this 24/7 incident response?",
+        "answer": "These plans cover scheduled reviews. Confirm support hours and any incident response requirements with us before subscribing."
+      },
+      {
+        "question": "Can you review a system another team built?",
+        "answer": "We first check available logs, access and documentation to see whether we can support it."
+      },
+      {
+        "question": "When am I charged?",
+        "answer": "The subscription renews every 30 days. Cloud usage, model fees and third-party licenses are separate."
+      }
+    ]
+  }
+]

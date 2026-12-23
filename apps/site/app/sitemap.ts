@@ -4,7 +4,7 @@ import { sitePages } from "@/lib/page-markdown";
 import { absoluteUrl, pageAlternates } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return sitePages().map(({ page, path, slugs }) => ({
+  const localized = sitePages().map(({ page, path, slugs }) => ({
     url: absoluteUrl(path),
     lastModified: lastModified(path),
     alternates: {
@@ -16,4 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     },
   }));
+  return [...localized, { url: absoluteUrl("/en/affiliate/whop") }];
 }
+
