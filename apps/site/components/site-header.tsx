@@ -439,7 +439,7 @@ export function SiteHeader({
   labels,
 }: {
   locale: Locale;
-  page: Page;
+  page: Page | "affiliate";
   nav: NavItem[];
   languages: Record<Locale, string>;
   home: string;

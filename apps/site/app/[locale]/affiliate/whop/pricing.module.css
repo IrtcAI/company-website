@@ -1,7 +1,7 @@
 .index {
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.75rem;
 }
 .index a {
@@ -10,20 +10,29 @@
   justify-content: space-between;
   gap: 1.2rem;
   padding: 1.25rem;
-  color: var(--text);
-  background: var(--irtc-color-surface-raised);
+  color: var(--paper);
+  background: var(--navy);
+  overflow-wrap: anywhere;
+  transition:
+    border-color var(--irtc-motion-standard) var(--irtc-ease),
+    transform var(--irtc-motion-standard) var(--irtc-ease);
   border: 1px solid var(--surface-line);
   border-radius: 1rem;
   font-weight: 600;
 }
-.index a:hover {
+.index a:hover,
+.index a:focus-visible {
   border-color: var(--terracotta);
 }
-.index strong, .action, .credit a {
+.action, .credit a {
   color: var(--irtc-color-action-link);
 }
-.index strong {
-  font-size: 0.9rem;
+.index a strong {
+  color: var(--terracotta);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .catalog {
   padding-block: 0;
@@ -39,6 +48,7 @@
   color: var(--secondary);
 }
 .guide, .offer {
+  scroll-margin-top: 6rem;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: clamp(2rem, 6vw, 6rem);
@@ -116,11 +126,52 @@
   color: var(--secondary);
   margin: 0 0 1rem;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .index a:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+  }
+  .action span {
+    display: inline-block;
+    transition: transform var(--irtc-motion-standard) var(--irtc-ease);
+  }
+  .action:is(:hover, :focus-visible) span {
+    transform: translateY(-3px);
+  }
+  .offer details[open] p {
+    animation: answer var(--irtc-motion-slow) var(--irtc-ease);
+  }
+}
+@keyframes answer {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 1100px) {
+  .index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 800px) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .index a:last-child {
+    grid-column: 1 / -1;
+  }
   .guide, .offer {
     grid-template-columns: minmax(0, 1fr);
   }
   .index a {
     gap: 0.5rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .index {
+    grid-template-columns: 1fr;
+  }
+  .index a {
+    padding: 1rem;
   }
 }

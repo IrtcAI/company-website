@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactCta } from "@/components/contact-cta";
 import { ServiceBreadcrumb } from "@/components/service-breadcrumb";
 import { SiteShell } from "@/components/site-shell";
 import { absoluteUrl, pagePath } from "@/lib/routes";
@@ -24,7 +22,8 @@ const covers = new Map([
 ]);
 
 const path = "/en/affiliate/whop";
-const title = "AI automation and agent services on Whop | IRTC";
+const whop = "https://whop.com/irtc/";
+const title = "IRTC on Whop | Affiliate guide";
 const description =
   "Compare IRTC’s AI services on Whop, from workflow assessments to managed AI operations. See pricing in USD, package details and how referrals work.";
 const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "IRTC" }];
@@ -60,11 +59,11 @@ export default async function WhopPage({
 }) {
   if ((await params).locale !== "en") notFound();
   const home = pagePath("en", "home");
-  const services = pagePath("en", "services");
+  const affiliate = path + "#affiliate";
   const schema = graph(
     breadcrumbs([
       { name: "Home", path: home },
-      { name: "Services", path: services },
+      { name: "Affiliate", path: affiliate },
       { name: "IRTC on Whop", path },
     ]),
     faq(packages.flatMap((item) => item.faq)),
@@ -73,74 +72,82 @@ export default async function WhopPage({
   return (
     <SiteShell
       locale="en"
-      page="services"
+      page="affiliate"
+      affiliateUrl={whop}
       alternates={{
         en: path,
-        "pt-BR": pagePath("pt-BR", "services"),
-        es: pagePath("es", "services"),
+        "pt-BR": pagePath("pt-BR", "home"),
+        es: pagePath("es", "home"),
       }}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <section className="page-intro services-page-intro section-pad">
+      <section data-reveal className="page-intro services-page-intro section-pad">
         <ServiceBreadcrumb
           label="Breadcrumb"
           items={[
             { label: "Home", href: home },
-            { label: "Services", href: services },
+            { label: "Affiliate", href: "#affiliate" },
             { label: "IRTC on Whop" },
           ]}
         />
-        <h1>AI automation and agents on Whop</h1>
+        <h1>Refer a team to IRTC on Whop</h1>
         <p>
-          Compare five ways IRTC can help your team, from finding the right
-          workflow to automate to managing agents in production.
+          Match a team’s workflow to the right AI package. Check the scope and
+          starting price here, then share your personal referral link from Whop.
         </p>
         <nav className={styles.index} aria-label="Compare AI services">
           {packages.map((item) => (
             <a key={item.id} href={"#" + item.id}>
               <span>{item.title}</span>
-              <strong>From {item.plans[0].price} ↓</strong>
+              <strong>
+                From {item.plans[0].price} <span aria-hidden="true">↓</span>
+              </strong>
             </a>
           ))}
         </nav>
       </section>
       <div className={"section-pad " + styles.catalog}>
-        <section className={styles.guide} aria-label="How Whop works">
+        <section
+          id="affiliate"
+          data-reveal
+          className={styles.guide}
+          aria-label="How referrals work"
+        >
           <div>
-            <h2>Buying through Whop</h2>
+            <h2>Find an eligible offer</h2>
             <p>
-              Whop is the marketplace where you can check out when a package
-              is available. IRTC works directly with your team to define the
-              scope, deliver the work and walk you through the result.
+              Open IRTC on Whop and check which offers are available to
+              promote. Review the commission terms for the offer before
+              recommending it.
             </p>
-            <a href="https://whop.com/irtc/" className={styles.action}>
-              View IRTC on Whop <span aria-hidden="true">↗</span>
+            <a href={whop} className={styles.action}>
+              Open IRTC on Whop <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div>
-            <h2>Referring a team?</h2>
+            <h2>Share your personal link</h2>
             <p>
-              Share this guide to help the team compare packages. For example,
-              if they know which steps slow them down but need help estimating
-              the savings, start with the assessment.
+              Copy your referral link in Whop and send it to the buyer.
+              Let them know you may earn a commission if they purchase through
+              your link.
             </p>
             <p>
-              Send your personal Whop referral link separately. Buyers should
-              use that link at checkout so you can earn a commission on eligible
-              purchases. This guide does not track referrals.
+              This guide and the public IRTC profile are for reference.
+              For referral credit, the buyer should follow your personal
+              link and complete checkout on Whop.
             </p>
           </div>
         </section>
         <p className={styles.note}>
           Prices are in USD. Managed AI Operations renews every 30 days.
           Other packages are one-time engagements. Cloud usage, model fees
-          and third-party licenses are separate. We confirm scope and
-          availability with you before payment.
+          and third-party licenses are separate. Check availability and
+          current pricing on Whop before sharing an offer.
         </p>
         {packages.map((item) => {
           const cover = covers.get(item.id);
           return (
-            <section key={item.id} id={item.id} className={styles.offer}>
+            <section key={item.id} id={item.id} data-reveal className={styles.offer}>
               <div>
                 {cover && (
                   <Image
@@ -152,9 +159,9 @@ export default async function WhopPage({
                 )}
                 <h2>{item.title}</h2>
                 <p>{item.intro}</p>
-                <Link href={pagePath("en", "contact")} className={styles.action}>
-                  Discuss {item.title} <span aria-hidden="true">↗</span>
-                </Link>
+                <a href="#affiliate" className={styles.action}>
+                  How to refer a team <span aria-hidden="true">↑</span>
+                </a>
               </div>
               <div>
                 <dl className={styles.plans}>
@@ -188,12 +195,6 @@ export default async function WhopPage({
           );
         })}
       </div>
-      <ContactCta
-        locale="en"
-        title="Which workflow would you like to improve?"
-        text="Tell us what triggers it, which tools you use and where work gets stuck. Leave out private customer data."
-        action="Discuss your workflow"
-      />
     </SiteShell>
   );
 }
