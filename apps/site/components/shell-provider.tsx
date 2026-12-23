@@ -78,6 +78,7 @@ export function BackToTop({ children }: { children: ReactNode }) {
 export function ShellProvider({
   locale,
   launcherLabel,
+  showLauncher = true,
   consent,
   toastLabels,
   accessibilityLabels,
@@ -87,6 +88,7 @@ export function ShellProvider({
 }: {
   locale: Locale;
   launcherLabel: string;
+  showLauncher?: boolean;
   consent: ConsentLabels;
   toastLabels: ToastLabels;
   accessibilityLabels: AccessibilityLabels;
@@ -137,19 +139,21 @@ export function ShellProvider({
           paused={paused}
           onPausedChange={setPaused}
         />
-        <button
-          ref={launcher}
-          className="iris-launcher"
-          onClick={openIris}
-          aria-haspopup="dialog"
-          aria-expanded={chatOpen}
-        >
-          <Sparkles className="iris-spark" aria-hidden="true" />
-          <span className="iris-launcher-label">
-            <span>{launcherLabel}</span>
-          </span>
-          <MessageCircle className="iris-launcher-chat" aria-hidden="true" />
-        </button>
+        {showLauncher && (
+          <button
+            ref={launcher}
+            className="iris-launcher"
+            onClick={openIris}
+            aria-haspopup="dialog"
+            aria-expanded={chatOpen}
+          >
+            <Sparkles className="iris-spark" aria-hidden="true" />
+            <span className="iris-launcher-label">
+              <span>{launcherLabel}</span>
+            </span>
+            <MessageCircle className="iris-launcher-chat" aria-hidden="true" />
+          </button>
+        )}
         {chatOpen ? (
           <Iris
             locale={locale}

@@ -16,17 +16,19 @@ export function SiteShell({
   locale,
   page,
   alternates,
+  affiliateUrl,
   children,
 }: {
   locale: Locale;
-  page: Page;
-  alternates?: Record<Locale, string>;
   children: ReactNode;
-}) {
+} & (
+  | { page: Page; alternates?: Record<Locale, string>; affiliateUrl?: never }
+  | { page: "affiliate"; alternates: Record<Locale, string>; affiliateUrl: string }
+)) {
   const copy = content[locale];
 
   const home = pagePath(locale, "home");
-  const contact = pagePath(locale, "contact");
+  const contact = affiliateUrl ?? pagePath(locale, "contact");
   const servicesIndex = pagePath(locale, "services");
   const hours = openingHours(locale);
   const serviceLinks = services.map((service) => ({
@@ -47,6 +49,7 @@ export function SiteShell({
   return (
     <ShellProvider
       locale={locale}
+      showLauncher={page !== "affiliate"}
       launcherLabel={copy.iris.launcher}
       consent={{
         ...copy.footer.consent,
@@ -65,7 +68,9 @@ export function SiteShell({
         page={page}
         home={home}
         contact={contact}
-        languages={alternates ?? pageAlternates(page)}
+        languages={
+          page === "affiliate" ? alternates : (alternates ?? pageAlternates(page))
+        }
         nav={[
           {
             label: copy.nav[0],
@@ -92,100 +97,110 @@ export function SiteShell({
           language: copy.language,
           theme: copy.theme,
           themes: copy.themes,
-          talk: copy.talk,
+          talk: affiliateUrl ? "Open Whop" : copy.talk,
         }}
       />
       <main id="conteudo" data-page={page} tabIndex={-1}>
         {children}
       </main>
       <footer className="site-footer">
-        <div className="footer-top">
-          <Link href={contact} className="footer-invitation">
-            {copy.footer.title}
-            <br />
-            <span>{copy.footer.accent}</span>
-          </Link>
-        </div>
-        <div className="footer-columns">
-          <nav className="footer-column" aria-labelledby="footer-services">
-            <h2 id="footer-services">{copy.footer.services}</h2>
-            <ul>
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href={pagePath(
-                      locale,
-                      "services",
-                      service.copy[locale].slug,
-                    )}
-                    prefetch={false}
-                  >
-                    {service.copy[locale].title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav className="footer-column" aria-labelledby="footer-company">
-            <h2 id="footer-company">{copy.footer.company}</h2>
-            <ul>
-              {companyLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} prefetch={false}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <IrisButton>{copy.footer.links[3]}</IrisButton>
-              </li>
-            </ul>
-          </nav>
-          <div className="footer-column">
-            <h2>{copy.footer.contact}</h2>
-            <ul className="footer-details">
-              <li>
-                <Mail aria-hidden="true" />
-                <a href={`mailto:${company.email}`}>{company.email}</a>
-              </li>
-              <li>
-                <MapPin aria-hidden="true" />
-                <address>
-                  <span className="sr-only">{copy.footer.address}: </span>
-                  {addressLines(locale).map((line) => (
-                    <span key={line}>{line}</span>
+        {affiliateUrl ? (
+          <div className="footer-top">
+            <a href={affiliateUrl} className="footer-invitation">
+              Find IRTC <span>on Whop</span>
+            </a>
+          </div>
+        ) : (
+          <>
+            <div className="footer-top">
+              <Link href={contact} className="footer-invitation">
+                {copy.footer.title}
+                <br />
+                <span>{copy.footer.accent}</span>
+              </Link>
+            </div>
+            <div className="footer-columns">
+              <nav className="footer-column" aria-labelledby="footer-services">
+                <h2 id="footer-services">{copy.footer.services}</h2>
+                <ul>
+                  {services.map((service) => (
+                    <li key={service.id}>
+                      <Link
+                        href={pagePath(
+                          locale,
+                          "services",
+                          service.copy[locale].slug,
+                        )}
+                        prefetch={false}
+                      >
+                        {service.copy[locale].title}
+                      </Link>
+                    </li>
                   ))}
-                </address>
-              </li>
-              <li>
-                <Clock3 aria-hidden="true" />
-                <p>
-                  <span className="sr-only">{copy.footer.hours}: </span>
-                  <span>{hours.weekdays}</span>
-                  <span>{hours.weekend}</span>
-                </p>
-              </li>
-            </ul>
-          </div>
-          <div className="footer-column">
-            <h2>{copy.footer.socials}</h2>
-            <ul className="footer-details">
-              {company.socials.map((social) => (
-                <li key={social.name}>
-                  <BriefcaseBusiness aria-hidden="true" />
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {social.name}
-                    <small>{social.handle}</small>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+                </ul>
+              </nav>
+              <nav className="footer-column" aria-labelledby="footer-company">
+                <h2 id="footer-company">{copy.footer.company}</h2>
+                <ul>
+                  {companyLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} prefetch={false}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <IrisButton>{copy.footer.links[3]}</IrisButton>
+                  </li>
+                </ul>
+              </nav>
+              <div className="footer-column">
+                <h2>{copy.footer.contact}</h2>
+                <ul className="footer-details">
+                  <li>
+                    <Mail aria-hidden="true" />
+                    <a href={`mailto:${company.email}`}>{company.email}</a>
+                  </li>
+                  <li>
+                    <MapPin aria-hidden="true" />
+                    <address>
+                      <span className="sr-only">{copy.footer.address}: </span>
+                      {addressLines(locale).map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                    </address>
+                  </li>
+                  <li>
+                    <Clock3 aria-hidden="true" />
+                    <p>
+                      <span className="sr-only">{copy.footer.hours}: </span>
+                      <span>{hours.weekdays}</span>
+                      <span>{hours.weekend}</span>
+                    </p>
+                  </li>
+                </ul>
+              </div>
+              <div className="footer-column">
+                <h2>{copy.footer.socials}</h2>
+                <ul className="footer-details">
+                  {company.socials.map((social) => (
+                    <li key={social.name}>
+                      <BriefcaseBusiness aria-hidden="true" />
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {social.name}
+                        <small>{social.handle}</small>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </>
+        )}
         <Link href={home} className="footer-wordmark" aria-label={copy.home}>
           <span className="brand-crop">
             <Image
