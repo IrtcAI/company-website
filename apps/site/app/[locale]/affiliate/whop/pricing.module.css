@@ -175,3 +175,11 @@
     padding: 1rem;
   }
 }
+
+/* Leave space for the fixed 48px accessibility control while scrolling. */
+@media (max-width: 1024px) {
+  .intro:global(.section-pad),
+  .catalog:global(.section-pad) {
+    padding-inline-start: 56px;
+  }
+}

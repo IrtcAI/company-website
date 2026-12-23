@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ChevronDown, Globe2, MessageCircle, SunMoon } from "lucide-react";
+import { ChevronDown, Globe2, MessageCircle, Store, SunMoon } from "lucide-react";
 import type { Locale } from "@/lib/content";
 import type { Page } from "@/lib/routes";
 import { ServiceIcon } from "./service-icon";
@@ -229,6 +229,7 @@ function MobileMenu({
   links,
   contact,
   talk,
+  ActionIcon,
   contactCurrent,
 }: {
   home: string;
@@ -248,6 +249,7 @@ function MobileMenu({
   contact: string;
   talk: string;
   contactCurrent: boolean;
+  ActionIcon: typeof MessageCircle;
 }) {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -420,7 +422,7 @@ function MobileMenu({
         >
           {talk}
           <span>
-            <MessageCircle aria-hidden="true" />
+            <ActionIcon aria-hidden="true" />
           </span>
         </Link>
       </dialog>
@@ -638,7 +640,7 @@ export function SiteHeader({
       >
         {labels.talk}
         <span>
-          <MessageCircle aria-hidden="true" />
+          {page === "affiliate" ? <Store aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
         </span>
       </Link>
       <MobileMenu
@@ -661,6 +663,7 @@ export function SiteHeader({
         }))}
         contact={contact}
         talk={labels.talk}
+        ActionIcon={page === "affiliate" ? Store : MessageCircle}
         contactCurrent={page === "contact"}
       />
     </header>

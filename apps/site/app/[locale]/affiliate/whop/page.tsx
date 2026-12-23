@@ -81,7 +81,7 @@ export default async function WhopPage({
       }}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <section data-reveal className="page-intro services-page-intro section-pad">
+      <section data-reveal className={"page-intro services-page-intro section-pad " + styles.intro}>
         <ServiceBreadcrumb
           label="Breadcrumb"
           items={[
@@ -121,7 +121,7 @@ export default async function WhopPage({
               recommending it.
             </p>
             <a href={whop} className={styles.action}>
-              Open IRTC on Whop <span aria-hidden="true">↗</span>
+              Open IRTC on Whop
             </a>
           </div>
           <div>

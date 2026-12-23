@@ -107,7 +107,7 @@ export function SiteShell({
         {affiliateUrl ? (
           <div className="footer-top">
             <a href={affiliateUrl} className="footer-invitation">
-              Find IRTC <span>on Whop ↗</span>
+              Find IRTC <span>on Whop</span>
             </a>
           </div>
         ) : (
