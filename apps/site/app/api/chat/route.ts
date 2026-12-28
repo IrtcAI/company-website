@@ -93,7 +93,7 @@ async function ask(
   user: string,
   signal: AbortSignal,
 ) {
-  const model = process.env.OPENAI_MODEL || "gpt-5-mini";
+  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
 
   try {
     const response = await fetch("https://api.openai.com/v1/responses", {
@@ -114,14 +114,19 @@ async function ask(
           ),
         ],
         text: { format: replyFormat },
-        ...(/^(gpt-5|o\d)/.test(model) ? { reasoning: { effort: "low" } } : {}),
+        ...(/^(gpt-[5-9]|o\d)/.test(model)
+          ? { reasoning: { effort: "low" } }
+          : {}),
         max_output_tokens: 600,
         safety_identifier: user,
         store: false,
       }),
       signal,
     });
-    if (!response.ok) return;
+    if (!response.ok) {
+      console.error(`Iris: OpenAI returned ${response.status} for ${model}`);
+      return;
+    }
 
     const reply = parseReply(await response.json());
     return reply && { ...reply, found: isGrounded(reply, facts) };

@@ -52,8 +52,8 @@ type CaseResult = {
 
 // Pricing per OpenAI Responses API, USD per 1M tokens (in / out).
 const PRICING: Record<string, { in: number; out: number }> = {
-  "gpt-5-mini": { in: 0.25, out: 2.0 },
-  "gpt-5-nano": { in: 0.05, out: 0.4 },
+  "gpt-6-luna": { in: 0.1, out: 0.5 },
+  "gpt-6.1-terra": { in: 1.0, out: 5.0 },
 };
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -374,7 +374,7 @@ async function main() {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error("OPENAI_API_KEY is not set");
 
-  const model = process.env.OPENAI_MODEL || "gpt-5-mini";
+  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
   const localeArg = process.argv
     .slice(2)
     .map((arg) => arg.match(/^--locale=(.+)$/)?.[1])

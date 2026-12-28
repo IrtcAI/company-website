@@ -17,7 +17,7 @@ O `next.config.ts` lê o `.env` da raiz do monorepo. Variáveis definidas em `ap
 | Variável                         | Para que serve                                                            | Sem ela                                              |
 | -------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `OPENAI_API_KEY`                 | Iris usa a API Responses da OpenAI; também assina o histórico da conversa | Iris responde com textos locais, restritos ao escopo |
-| `OPENAI_MODEL`                   | modelo usado pela Iris                                                    | usa `gpt-5-mini`                                     |
+| `OPENAI_MODEL`                   | modelo usado pela Iris                                                    | usa `gpt-6-luna`                                     |
 | `RESEND_API_KEY`, `CONTACT_FROM` | envio do formulário de contato e dos rascunhos aprovados na Iris          | o formulário avisa que o envio não está configurado  |
 | `CONTACT_TO`                     | caixa que recebe os contatos                                              | `contato@irtc.com.br`                                |
 | `NEXT_PUBLIC_GTM_ID`             | Google Tag Manager, carregado só depois do aceite de cookies              | Google Tag Manager desativado                        |
