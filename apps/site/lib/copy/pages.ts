@@ -29,7 +29,7 @@ export const homeCopy: Record<
   },
 };
 
-export const founderJobTitle = "Founder & Principal Engineer";
+export const founderJobTitle = "Founder & CEO";
 
 export const pageCopy: Record<
   | "services"

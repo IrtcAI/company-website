@@ -36,7 +36,7 @@ export const founderCopy: Record<Locale, FounderCopy> = {
     breadcrumbHome: "Início",
     breadcrumbCurrent: "Fundador",
     eyebrow: "Fundador da IRTC",
-    role: "Founder & Principal Engineer",
+    role: "Founder & CEO",
     intro:
       "Iago Rodrigues, fundador e responsável técnico, conduz a análise do problema, as decisões de engenharia e a revisão das entregas.",
     bio: [
@@ -104,7 +104,7 @@ export const founderCopy: Record<Locale, FounderCopy> = {
     breadcrumbHome: "Home",
     breadcrumbCurrent: "Founder",
     eyebrow: "Founder of IRTC",
-    role: "Founder & Principal Engineer",
+    role: "Founder & CEO",
     intro:
       "Iago Rodrigues, founder and technical lead, leads problem analysis, engineering decisions and delivery reviews.",
     bio: [
@@ -169,7 +169,7 @@ export const founderCopy: Record<Locale, FounderCopy> = {
     breadcrumbHome: "Inicio",
     breadcrumbCurrent: "Fundador",
     eyebrow: "Fundador de IRTC",
-    role: "Founder & Principal Engineer",
+    role: "Founder & CEO",
     intro:
       "Iago Rodrigues, fundador y responsable técnico, dirige el análisis del problema, las decisiones de ingeniería y la revisión de entregas.",
     bio: [
@@ -255,7 +255,7 @@ export const founderSectionCopy: Record<
     label: "QUEM ESTÁ POR TRÁS",
     title: "Conversa direta",
     accent: "com quem decide e entrega.",
-    role: "Founder & Principal Engineer",
+    role: "Founder & CEO",
     intro:
       "Iago Rodrigues, fundador e responsável técnico, conduz a análise do problema, as decisões de engenharia e a revisão das entregas.",
     body: "Conheça a experiência pessoal que orienta os projetos da IRTC.",
@@ -269,7 +269,7 @@ export const founderSectionCopy: Record<
     label: "THE PERSON BEHIND IRTC",
     title: "Direct access",
     accent: "to the person leading delivery.",
-    role: "Founder & Principal Engineer",
+    role: "Founder & CEO",
     intro:
       "Iago Rodrigues, founder and technical lead, leads problem analysis, engineering decisions and delivery reviews.",
     body: "Explore the personal experience behind IRTC’s projects.",
@@ -283,7 +283,7 @@ export const founderSectionCopy: Record<
     label: "QUIÉN ESTÁ DETRÁS",
     title: "Contacto directo",
     accent: "con quien decide y entrega.",
-    role: "Founder & Principal Engineer",
+    role: "Founder & CEO",
     intro:
       "Iago Rodrigues, fundador y responsable técnico, dirige el análisis del problema, las decisiones de ingeniería y la revisión de entregas.",
     body: "Conoce la experiencia personal que orienta los proyectos de IRTC.",

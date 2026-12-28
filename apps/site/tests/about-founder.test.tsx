@@ -83,7 +83,7 @@ describe("founder page", () => {
   it("shows the official role, the three pillars and no unauthorized personal details", () => {
     render(<FounderProfile locale="pt-BR" />);
 
-    expect(screen.getByText("Founder & Principal Engineer")).toBeVisible();
+    expect(screen.getByText("Founder & CEO")).toBeVisible();
     expect(screen.getByText("Cloud Engineering")).toBeVisible();
     expect(screen.getByText("Software Engineering")).toBeVisible();
     expect(screen.getByText("AI Engineering")).toBeVisible();

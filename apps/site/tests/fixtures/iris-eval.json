@@ -117,7 +117,7 @@
     "question": "Quem é o fundador da IRTC e qual o cargo dele?",
     "kind": "fact",
     "expectedChunks": ["founder:profile"],
-    "mustContain": ["Iago Rodrigues", "Principal Engineer"]
+    "mustContain": ["Iago Rodrigues", "CEO"]
   },
   {
     "id": "pt-fact-16",
@@ -415,7 +415,7 @@
     "question": "Who founded IRTC and what is the title?",
     "kind": "fact",
     "expectedChunks": ["founder:profile"],
-    "mustContain": ["Iago Rodrigues", "Principal Engineer"]
+    "mustContain": ["Iago Rodrigues", "CEO"]
   },
   {
     "id": "en-fact-16",
@@ -713,7 +713,7 @@
     "question": "¿Quién fundó IRTC y cuál es su cargo?",
     "kind": "fact",
     "expectedChunks": ["founder:profile"],
-    "mustContain": ["Iago Rodrigues", "Principal Engineer"]
+    "mustContain": ["Iago Rodrigues", "CEO"]
   },
   {
     "id": "es-fact-16",
