@@ -390,6 +390,32 @@ describe.each(locales)("Iris harness in %s", (locale) => {
   });
 });
 
+describe("model errors", () => {
+  it("keeps reasoning low so the answer fits the token cap", async () => {
+    const fetchMock = openai({ intent: "answer", language: "en", reply: "ok" });
+    await answer({ message: "Hello", locale: "en" });
+
+    expect(call(fetchMock, "/responses").reasoning).toEqual({ effort: "low" });
+  });
+
+  it("logs the status without the visitor message or the key", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 404 })),
+    );
+
+    expect(await answer({ message: "IRTC secret note", locale: "en" })).toBe(
+      content.en.iris.about,
+    );
+    const logged = log.mock.calls.flat().join(" ");
+    expect(logged).toContain("404");
+    expect(logged).not.toContain("secret note");
+    expect(logged).not.toContain("test-only");
+    log.mockRestore();
+  });
+});
+
 describe("request limits", () => {
   it("defaults unknown locales to Brazilian Portuguese", async () => {
     const fetchMock = openai({

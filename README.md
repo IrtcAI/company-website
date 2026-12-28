@@ -17,7 +17,7 @@ O `next.config.ts` lê o `.env` da raiz do monorepo. Variáveis definidas em `ap
 | Variável                         | Para que serve                                                            | Sem ela                                              |
 | -------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `OPENAI_API_KEY`                 | Iris usa a API Responses da OpenAI; também assina o histórico da conversa | Iris responde com textos locais, restritos ao escopo |
-| `OPENAI_MODEL`                   | modelo usado pela Iris                                                    | usa `gpt-5-mini`                                     |
+| `OPENAI_MODEL`                   | modelo usado pela Iris                                                    | usa `gpt-6-luna`                                     |
 | `RESEND_API_KEY`, `CONTACT_FROM` | envio do formulário de contato e dos rascunhos aprovados na Iris          | o formulário avisa que o envio não está configurado  |
 | `CONTACT_TO`                     | caixa que recebe os contatos                                              | `contato@irtc.com.br`                                |
 | `NEXT_PUBLIC_GTM_ID`             | Google Tag Manager, carregado só depois do aceite de cookies              | Google Tag Manager desativado                        |
@@ -41,6 +41,8 @@ pnpm page-dates  # atualiza a data de modificação das páginas cujo conteúdo 
 ```
 
 Antes de abrir um PR: `pnpm format && pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
+
+Se a Iris só devolver o texto padrão, procure `Iris: OpenAI returned` nos logs da Vercel. Um 404 quer dizer que a OpenAI desligou o modelo: troque `OPENAI_MODEL` na Vercel, que vale mais que o padrão do código, e faça um novo deploy.
 
 Para avaliar a qualidade das respostas da Iris: `pnpm --filter @irtc/site eval:iris` (precisa `OPENAI_API_KEY`, não roda em CI, escreve em `apps/site/eval-results/`).
 
