@@ -16,5 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     },
   }));
-  return [...localized, { url: absoluteUrl("/en/affiliate/whop") }];
+  return [
+    ...localized,
+    { url: absoluteUrl("/en/affiliate/whop"), lastModified: "2026-12-23" },
+  ];
 }
