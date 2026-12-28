@@ -42,6 +42,8 @@ pnpm page-dates  # atualiza a data de modificação das páginas cujo conteúdo 
 
 Antes de abrir um PR: `pnpm format && pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
 
+Se a Iris só devolver o texto padrão, procure `Iris: OpenAI returned` nos logs da Vercel. Um 404 quer dizer que a OpenAI desligou o modelo: troque `OPENAI_MODEL` na Vercel, que vale mais que o padrão do código, e faça um novo deploy.
+
 Para avaliar a qualidade das respostas da Iris: `pnpm --filter @irtc/site eval:iris` (precisa `OPENAI_API_KEY`, não roda em CI, escreve em `apps/site/eval-results/`).
 
 ## Estrutura
