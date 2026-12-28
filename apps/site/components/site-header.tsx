@@ -12,7 +12,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { ChevronDown, Globe2, MessageCircle, Store, SunMoon } from "lucide-react";
+import {
+  ChevronDown,
+  Globe2,
+  MessageCircle,
+  Store,
+  SunMoon,
+} from "lucide-react";
 import type { Locale } from "@/lib/content";
 import type { Page } from "@/lib/routes";
 import { ServiceIcon } from "./service-icon";
@@ -640,7 +646,11 @@ export function SiteHeader({
       >
         {labels.talk}
         <span>
-          {page === "affiliate" ? <Store aria-hidden="true" /> : <MessageCircle aria-hidden="true" />}
+          {page === "affiliate" ? (
+            <Store aria-hidden="true" />
+          ) : (
+            <MessageCircle aria-hidden="true" />
+          )}
         </span>
       </Link>
       <MobileMenu

@@ -26,7 +26,9 @@ const whop = "https://whop.com/irtc/";
 const title = "IRTC on Whop | Affiliate guide";
 const description =
   "Compare IRTC’s AI services on Whop, from workflow assessments to managed AI operations. See pricing in USD, package details and how referrals work.";
-const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "IRTC" }];
+const images = [
+  { url: "/opengraph-image", width: 1200, height: 630, alt: "IRTC" },
+];
 
 export const metadata: Metadata = {
   title,
@@ -80,8 +82,14 @@ export default async function WhopPage({
         es: pagePath("es", "home"),
       }}
     >
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <section data-reveal className={"page-intro services-page-intro section-pad " + styles.intro}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(schema)}
+      />
+      <section
+        data-reveal
+        className={"page-intro services-page-intro section-pad " + styles.intro}
+      >
         <ServiceBreadcrumb
           label="Breadcrumb"
           items={[
@@ -114,9 +122,8 @@ export default async function WhopPage({
           <div>
             <h2>Find an eligible offer</h2>
             <p>
-              Open IRTC on Whop and check which offers are available to
-              promote. Review the commission terms for the offer before
-              recommending it.
+              Open IRTC on Whop and check which offers are available to promote.
+              Review the commission terms for the offer before recommending it.
             </p>
             <a href={whop} className={styles.action}>
               Open IRTC on Whop
@@ -125,27 +132,31 @@ export default async function WhopPage({
           <div>
             <h2>Share your personal link</h2>
             <p>
-              Copy your referral link in Whop and send it to the buyer.
-              Let them know you may earn a commission if they purchase through
-              your link.
+              Copy your referral link in Whop and send it to the buyer. Let them
+              know you may earn a commission if they purchase through your link.
             </p>
             <p>
-              This guide and the public IRTC profile are for reference.
-              For referral credit, the buyer should follow your personal
-              link and complete checkout on Whop.
+              This guide and the public IRTC profile are for reference. For
+              referral credit, the buyer should follow your personal link and
+              complete checkout on Whop.
             </p>
           </div>
         </section>
         <p className={styles.note}>
-          Prices are in USD. Managed AI Operations renews every 30 days.
-          Other packages are one-time engagements. Cloud usage, model fees
-          and third-party licenses are separate. Check availability and
-          current pricing on Whop before sharing an offer.
+          Prices are in USD. Managed AI Operations renews every 30 days. Other
+          packages are one-time engagements. Cloud usage, model fees and
+          third-party licenses are separate. Check availability and current
+          pricing on Whop before sharing an offer.
         </p>
         {packages.map((item) => {
           const cover = covers.get(item.id);
           return (
-            <section key={item.id} id={item.id} data-reveal className={styles.offer}>
+            <section
+              key={item.id}
+              id={item.id}
+              data-reveal
+              className={styles.offer}
+            >
               <div>
                 {cover && (
                   <Image
@@ -174,8 +185,11 @@ export default async function WhopPage({
                 </dl>
                 {item.id === "ai-workflow-assessment" && (
                   <p className={styles.credit}>
-                    <strong>Use your assessment fee toward implementation.</strong>{" "}
-                    Book <a href="#ai-workflow-automation">AI Workflow Automation</a>{" "}
+                    <strong>
+                      Use your assessment fee toward implementation.
+                    </strong>{" "}
+                    Book{" "}
+                    <a href="#ai-workflow-automation">AI Workflow Automation</a>{" "}
                     within 30 days of paying for your assessment. We verify the
                     credit before payment. A $479 assessment brings a $1,799
                     Professional automation project down to $1,320 due.

@@ -24,7 +24,8 @@
 .index a:focus-visible {
   border-color: var(--terracotta);
 }
-.action, .credit a {
+.action,
+.credit a {
   color: var(--irtc-color-action-link);
 }
 .index a strong {
@@ -39,7 +40,8 @@
   color: var(--text);
   background: var(--surface);
 }
-.catalog p, .plans dd {
+.catalog p,
+.plans dd {
   line-height: 1.6;
   max-width: 70ch;
 }
@@ -47,7 +49,8 @@
   margin: 0 0 2rem;
   color: var(--secondary);
 }
-.guide, .offer {
+.guide,
+.offer {
   scroll-margin-top: 6rem;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -73,7 +76,8 @@
   letter-spacing: -0.045em;
   margin: 1.5rem 0 1rem;
 }
-.action, .credit a {
+.action,
+.credit a {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -131,7 +135,8 @@
     transform: translateY(-4px);
   }
   .action {
-    transition: text-underline-offset var(--irtc-motion-standard) var(--irtc-ease);
+    transition: text-underline-offset var(--irtc-motion-standard)
+      var(--irtc-ease);
   }
   .action:is(:hover, :focus-visible) {
     text-underline-offset: 0.4em;
@@ -158,7 +163,8 @@
   .index a:last-child {
     grid-column: 1 / -1;
   }
-  .guide, .offer {
+  .guide,
+  .offer {
     grid-template-columns: minmax(0, 1fr);
   }
   .index a {

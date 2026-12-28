@@ -23,7 +23,11 @@ export function SiteShell({
   children: ReactNode;
 } & (
   | { page: Page; alternates?: Record<Locale, string>; affiliateUrl?: never }
-  | { page: "affiliate"; alternates: Record<Locale, string>; affiliateUrl: string }
+  | {
+      page: "affiliate";
+      alternates: Record<Locale, string>;
+      affiliateUrl: string;
+    }
 )) {
   const copy = content[locale];
 
@@ -69,7 +73,9 @@ export function SiteShell({
         home={home}
         contact={contact}
         languages={
-          page === "affiliate" ? alternates : (alternates ?? pageAlternates(page))
+          page === "affiliate"
+            ? alternates
+            : (alternates ?? pageAlternates(page))
         }
         nav={[
           {

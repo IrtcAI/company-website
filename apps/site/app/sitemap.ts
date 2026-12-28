@@ -18,4 +18,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   return [...localized, { url: absoluteUrl("/en/affiliate/whop") }];
 }
-
